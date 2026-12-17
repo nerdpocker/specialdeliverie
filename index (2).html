@@ -1,0 +1,344 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#d9edf8"><title>Lovegotchi: Growing Together</title><style>
+:root{font-family:system-ui,sans-serif;color:#35566f;background:#eaf5fc;--blue:#679ec6;--ink:#35566f;--line:#c4dfef}*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(circle at 15% 10%,#fff 0,transparent 35%),linear-gradient(145deg,#eaf5fc,#c9e3f5)}button,input{font:inherit}button{cursor:pointer;color:inherit;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:3px solid #367da9;outline-offset:3px}button:disabled{cursor:default;opacity:.55}[hidden]{display:none!important}.shell{max-width:480px;margin:auto;padding:24px 16px 16px}header,.spread,.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}header small,.eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#527b98}h1{font-size:39px;letter-spacing:-2px;margin:2px 0 16px}h1 span{color:#83b5d8;font-size:25px;margin-left:5px}.quiet,#close{border:1px solid var(--line);background:#f7fcff;border-radius:50%;width:40px;height:40px;font-size:24px}.card{background:#f9fdff;border:1px solid #fff;border-radius:24px;box-shadow:0 8px 28px #527b9815}.opening{text-align:center;padding:32px 20px}.opening h2{font-size:23px}.egg{display:block;border:0;background:none;font-size:100px;margin:25px auto;filter:drop-shadow(0 10px 8px #96b6cb55);animation:bob 2s infinite ease-in-out}.opening p{line-height:1.6}.opening input{display:block;margin:10px auto 16px;width:100%;border:1px solid var(--line);padding:12px;border-radius:12px;background:#fff;color:var(--ink)}.primary{width:100%;padding:14px;border:0;background:#568ab4;color:white;border-radius:14px;font-weight:750}.meter{padding:16px 18px;margin-bottom:14px}.meter .spread{font-size:12px;font-weight:800;letter-spacing:.5px}progress{width:100%;height:15px;margin:10px 0;appearance:none;border:0;border-radius:20px;background:#dcecf6;overflow:hidden}progress::-webkit-progress-bar{background:#dcecf6;border-radius:20px}progress::-webkit-progress-value{background:linear-gradient(90deg,#9ac9ed,#669dca);border-radius:20px}progress::-moz-progress-bar{background:#79afd6}.room{height:340px;position:relative;overflow:hidden;background:linear-gradient(#e2f1fb 0 73%,#c0d9e8 73%);border:3px solid #fff}.window{position:absolute;left:24px;top:24px;width:90px;height:104px;border:6px solid white;border-radius:32px 32px 7px 7px;background:#a9d3ef;box-shadow:0 4px 0 #a8c4d6;overflow:hidden}.window:after,.window:before{content:'';position:absolute;background:white;z-index:2}.window:after{width:4px;height:100%;left:50%}.window:before{height:4px;width:100%;top:50%}.window i{position:absolute;background:#fff3b9;width:24px;height:24px;border-radius:50%;top:12px;left:12px}.window b{position:absolute;color:#fff;font-size:35px;right:-3px;top:20px}.window em{position:absolute;bottom:8px;left:15px;color:white}.shelf{position:absolute;right:16px;top:120px;font-size:29px;border-bottom:7px solid #a6c7da;width:75px;text-align:center}.shelf span{font-size:23px;color:#7198b4}.speech{position:absolute;top:20px;left:50%;transform:translateX(-25%);max-width:65%;padding:12px 15px;background:white;border-radius:18px 18px 18px 4px;box-shadow:0 3px 8px #6089a115;font-size:13px;z-index:4}.rug{position:absolute;bottom:24px;width:72%;height:64px;left:14%;border-radius:50%;background:#a3c8e0;border:9px solid #d7eaf6}.penguin{position:absolute;width:220px;left:50%;bottom:28px;transform:translateX(-50%);z-index:2}.penguin{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.penguin svg{width:100%;overflow:visible}.body{transform-origin:50% 90%;animation:bob 3s ease-in-out infinite}.happy-eyes,.crown{display:none}.penguin.happy .happy-eyes,.penguin.royal .crown{display:block}.penguin.happy .eyes{display:none}.penguin.happy .body{animation:wiggle .6s ease-in-out 2}.effect{position:absolute;left:64%;top:45%;font-size:35px;z-index:3;pointer-events:none}.effect.pop{animation:pop 1s ease both}.petlabel{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:12px;font-weight:700}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:13px}.actions button{border:1px solid #fff;border-radius:17px;background:#f6fbff;padding:12px 2px;font-size:11px;font-weight:750;box-shadow:0 4px 0 #b6d3e7;position:relative}.actions button span{display:block;font-size:27px;margin-bottom:4px}.actions button i{position:absolute;top:3px;right:4px;font-size:10px;font-style:normal}.actions button:active{transform:translateY(3px);box-shadow:none}.hint,footer{text-align:center;font-size:12px;color:#527b98;line-height:1.5}footer{margin-top:24px;font-size:11px;letter-spacing:1px}dialog{width:min(440px,calc(100% - 28px));max-height:85dvh;overflow:auto;border:1px solid white;border-radius:24px;background:#f6fbff;color:var(--ink);padding:20px;box-shadow:0 20px 80px #24476155}dialog::backdrop{background:#2d506477;backdrop-filter:blur(3px)}.modal-head{margin-bottom:15px}.modal-head h2{font-size:21px;margin:0}.choices{display:grid;gap:10px}.choice{background:white;border:1px solid var(--line);border-radius:14px;padding:13px;text-align:left;line-height:1.5}.choice strong{display:block}.choice small{color:#527b98}.chatlog{max-height:220px;overflow:auto;display:grid;gap:8px;margin-bottom:15px}.bubble{padding:10px 13px;border-radius:14px;background:#fff;max-width:90%;font-size:14px;line-height:1.5}.bubble.mine{justify-self:end;background:#d2e7f7}.giftbox{text-align:center;font-size:90px;margin:12px 0;animation:bob 2s infinite}.celebration{position:fixed;inset:0;pointer-events:none;z-index:1000;overflow:hidden}.confetti{position:absolute;top:-20px;width:9px;height:14px;animation:fall 2.5s linear forwards}@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}.letter{margin:14px 0 6px;padding:26px 22px 22px;border-radius:22px;background:linear-gradient(180deg,#f4faff,#fff 55%);border:1px solid #dcebf6;box-shadow:0 12px 30px #4e7a9a1f;color:#43637d;text-align:center;animation:rise .9s ease both}.letter p{margin:0 0 14px;font-size:15.5px;line-height:1.8;white-space:pre-wrap}.letter .lbody{text-align:left;font-size:15px;line-height:1.85}.letter .end{color:#9cc7e4;font-size:16px;margin-top:10px}.letter .greet{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:22px;line-height:1.35;color:#2f6f9f;margin-bottom:16px}.letter .divider{display:flex;align-items:center;gap:12px;color:#9cc7e4;font-size:15px;margin:6px 0 16px}.letter .divider:before,.letter .divider:after{content:"";flex:1;height:1px;background:#dcebf6}.letter .sign{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:17px;color:#e07a9c;margin:0}@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(600deg)}}@keyframes bob{50%{transform:translateY(-5px)}}@keyframes wiggle{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}@keyframes pop{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.3)}100%{opacity:0;transform:translateY(-55px)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}@media(max-width:350px){.shell{padding:12px 10px}.actions{gap:4px}.room{height:315px}.speech{font-size:12px}}
+
+.egg{position:relative;display:flex;align-items:center;justify-content:center;width:130px;height:140px;padding:0;cursor:pointer;overflow:visible}
+.egg .c{opacity:0;transition:opacity .15s}
+.egg.crack1 .c1,.egg.crack2 .c2,.egg.crack3 .c3{opacity:1}
+.egg.shake{animation:eggshake .45s ease-in-out}
+@keyframes eggshake{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg) scale(1.03)}40%{transform:rotate(12deg)}60%{transform:rotate(-9deg)}80%{transform:rotate(6deg)}}
+.egg.burst svg{animation:eggflash .3s ease-in forwards}
+@keyframes eggflash{to{transform:scale(1.25);filter:brightness(1.5);opacity:0}}
+.eggshard{position:absolute;left:50%;top:50%;width:24px;height:24px;background:#fff1d8;clip-path:polygon(50% 0,100% 100%,0 100%);pointer-events:none;animation:shellfly .8s ease-out forwards}
+@keyframes shellfly{from{transform:translate(-50%,-50%) rotate(0);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r));opacity:0}}
+.chick{display:inline-block;font-size:100px;line-height:1;animation:hatchpop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hatchpop{from{transform:scale(.2) translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.egg.shake{animation:none}}
+
+.tools{display:flex;gap:8px}
+#mute{font-size:18px}
+</style></head><body><main class="shell"><header><div><small>♡ A LITTLE CREATURE, A LOT OF LOVE</small><h1>lovegotchi<span></span></h1></div><div class="tools"><button id="mute" class="quiet" aria-label="Turn sound off">🔊</button><button id="reset" class="quiet" aria-label="Restart game">↻</button></div></header><section id="opening" class="card opening"><p class="eyebrow">SPECIAL DELIVERY</p><h2>A little surprise for <span id="partner"></span></h2><button id="egg" class="egg" aria-label="Tap the egg"></button><p id="eggText">Tap the egg 3 times to hatch your little friend!</p><div id="naming" hidden><label for="petName">Give your little friend a name</label><input id="petName" maxlength="24" value=""><button id="start" class="primary">Let's grow together!</button></div></section><section id="game" hidden><section class="card meter"><div class="spread"><span>LOVE METER ♡</span><strong id="percent">0%</strong></div><progress id="progress" max="100" value="0"></progress><div class="spread"><small id="level"></small><small id="count"></small></div></section><section class="room card" id="room"><div class="window"><i></i><b>☁</b><em>✦</em></div><div class="shelf">🪴 <span>♡</span></div><div class="speech" id="speech" aria-live="polite">Hello, love!</div><div class="rug"></div><div id="penguin" class="penguin" role="img" aria-label="A cute little penguin"><svg viewBox="0 0 220 220"><ellipse cx="110" cy="199" rx="64" ry="10" fill="#7ba6bb" opacity=".22"/><g class="body"><path d="M66 113 Q30 109 34 158 Q44 174 67 148M154 113 Q190 109 186 158 Q176 174 153 148" fill="#405f7b" stroke="#29485e" stroke-width="3"/><ellipse cx="110" cy="124" rx="65" ry="76" fill="#405f7b" stroke="#29485e" stroke-width="3"/><path d="M110 85 C75 58 51 108 58 145 Q65 185 110 186 Q155 185 162 145 C169 108 145 58 110 85Z" fill="#fffaf2"/><ellipse cx="83" cy="194" rx="22" ry="10" fill="#efbd78"/><ellipse cx="137" cy="194" rx="22" ry="10" fill="#efbd78"/><g class="eyes" fill="#29485e"><ellipse cx="87" cy="112" rx="5" ry="8"/><ellipse cx="133" cy="112" rx="5" ry="8"/></g><g class="happy-eyes" fill="none" stroke="#29485e" stroke-width="4" stroke-linecap="round"><path d="M80 115Q87 102 94 115M126 115Q133 102 140 115"/></g><ellipse cx="74" cy="127" rx="10" ry="5" fill="#edb6c4"/><ellipse cx="146" cy="127" rx="10" ry="5" fill="#edb6c4"/><path d="M100 122Q110 116 120 122L110 133Z" fill="#efb764"/><path d="M57 151Q110 165 163 151L159 164Q110 177 61 164Z" fill="#9bc8e5"/><path d="M135 164L154 164L150 190L137 184Z" fill="#9bc8e5"/><path class="crown" d="M82 57L76 29L96 42L110 20L124 42L144 29L138 57Z" fill="#f4cf77" stroke="#cda45c" stroke-width="3"/></g></svg></div><div id="effect" class="effect" aria-hidden="true"></div><p class="petlabel" id="petLabel"></p></section><nav class="actions" aria-label="Lovegotchi actions"><button data-open="feed"><span>🍵</span>Feed</button><button data-open="hug"><span>🫂</span>Hug</button><button data-open="chat"><span>💬</span>Chat</button><button data-open="gift"><span>🎁</span>Gift <i id="lock">🔒</i></button></nav><p class="hint" id="hint">Try every activity first to unlock the surprise!</p></section><footer>made with love, by Mars</footer></main><dialog id="modal"><div class="modal-head"><h2 id="modalTitle"></h2><button id="close" aria-label="Close">×</button></div><div id="modalBody"></div></dialog><script>
+/* ============================================================
+   ✏️  EDIT DI SINI — semua teks yang bisa diubah ada di bagian ini
+   ============================================================ */
+window.LOVE_CONFIG = {
+  partner: 'Laumery',          // nama di judul "A little surprise for ..."
+  nickname: 'Ace',             // panggilan di dialog pinguin
+  petName: 'Moillieth',        // nama default pinguin (bisa diganti saat naming)
+  anniversary: '',
+
+  foods: [
+    {icon:'🍵',name:'Matcha',reply:'Our favorite matcha! So yummy, love!'},
+    {icon:'🍓',name:'Stroberi',reply:'Sweet, but still not as sweet as you.'},
+    {icon:'🍪',name:'Cookies',reply:'Yum! I’m saving one for you.'}
+  ],
+
+  // Menu Chat
+  chatTitle: 'Talk to Moillieth',
+  chatGreeting: 'Hi, Ace! Perhaps you got some questions?',
+  chats: [
+    {q:'How’s your sleep, Mars?', a:'I sleep good knowing I’ll wake up to you.'},
+    {q:'I just finished my class!', a:'Bless my genius Ace! Proud of you, Sayang!'},
+    {q:'I need to wind down, I guess.', a:'If by now I’m a no-show, I hope Roblos hold you (temporarily).'},
+    {q:'Mars.', a:'Thank you for making me the luckiest man alive, Laumery.'}
+  ],
+
+  // Surat hadiah (pisahkan paragraf dengan baris kosong)
+  letter: `Laumery, yours is a life authored with rare care long before I ever arrived, touched by great people who loved you properly; yet somehow I was handed the quiet privilege of sharing it now. Living alone in another country, moving effortlessly through campus life, earning your professors’ genuine respect, and stepping into an internship at a titan of a company, you excel at nearly everything without losing an ounce of your beauty or your remarkably sharp empathy. Forgive me for letting my calm hide what’s underneath, because I don’t say it enough: I am completely in love with you, and deeply grateful to belong inside your days. Let me stay right here, wrapped in your arms, loved by you, and however wide your horizon turns out to be, don’t become a stranger to me.`
+};
+/* ============================================================
+   ⚙️  KODE GAME — biasanya tidak perlu diubah
+   ============================================================ */
+
+'use strict';
+let ac,muted=false;
+function A(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
+function tone(f,d,o={}){const a=A();if(!a||muted)return;const t=a.currentTime+(o.at||0),os=a.createOscillator(),g=a.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(o.v||.2,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(g);g.connect(a.destination);os.start(t);os.stop(t+d+.03)}
+function nz(at,d,o={}){const a=A();if(!a||muted)return;const t=a.currentTime+at,n=Math.max(1,Math.floor(a.sampleRate*d)),b=a.createBuffer(1,n,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/n,o.p||4);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type=o.type||'bandpass';f.frequency.value=o.f||3000;f.Q.value=o.q||1;g.gain.value=o.v||.5;s.connect(f);f.connect(g);g.connect(a.destination);s.start(t)}
+function chirp(at,o={}){const a=A();if(!a||muted)return;const t=a.currentTime+at,d=o.d||.16,f0=(o.f||1100)*(1+(Math.random()-.5)*.08),os=a.createOscillator(),lfo=a.createOscillator(),lg=a.createGain(),bp=a.createBiquadFilter(),g=a.createGain();os.type='triangle';os.frequency.setValueAtTime(f0,t);os.frequency.exponentialRampToValueAtTime(f0*(o.up||1.6),t+d*.45);os.frequency.exponentialRampToValueAtTime(f0*(o.end||1.15),t+d);lfo.frequency.value=o.vib||26;lg.gain.value=f0*.035;lfo.connect(lg);lg.connect(os.frequency);bp.type='bandpass';bp.frequency.value=f0*1.8;bp.Q.value=.8;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(o.v||.28,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(bp);bp.connect(g);g.connect(a.destination);os.start(t);lfo.start(t);os.stop(t+d+.03);lfo.stop(t+d+.03)}
+function nom(at,k=0){const a=A();if(!a||muted)return;const t=a.currentTime+at,d=.12,os=a.createOscillator(),bp=a.createBiquadFilter(),g=a.createGain(),f0=430+k*35+Math.random()*25;os.type='sawtooth';os.frequency.setValueAtTime(f0,t);os.frequency.linearRampToValueAtTime(f0*1.18,t+d*.4);os.frequency.linearRampToValueAtTime(f0*.95,t+d);bp.type='bandpass';bp.Q.value=5;bp.frequency.setValueAtTime(650,t);bp.frequency.linearRampToValueAtTime(1500,t+d*.4);bp.frequency.linearRampToValueAtTime(520,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.7,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);os.connect(bp);bp.connect(g);g.connect(a.destination);os.start(t);os.stop(t+d+.03)}
+function crunch(n,span,v){for(let i=0;i<n;i++)nz(Math.random()*span,.01+Math.random()*.02,{f:2200+Math.random()*3800,q:3+Math.random()*4,v:v*(.6+Math.random()*.4)})}
+
+const SFX={
+ crack(n){crunch(3+n*2,.06+n*.03,.7);nz(0,.05,{f:900,q:1.2,v:.35});tone(190+Math.random()*50,.07,{to:90,v:.22})},
+ hatch(){crunch(16,.28,.75);nz(0,.12,{f:700,q:1,v:.4});tone(150,.16,{to:60,v:.4});tone(420,.09,{to:160,v:.14,at:.26});chirp(.36,{f:1200,up:1.5,d:.14});chirp(.54,{f:1500,up:1.7,d:.22})},
+ start(){chirp(0,{f:1000,up:1.8,d:.2})},
+ feed(){crunch(7,.2,.8);nz(0,.04,{f:1400,q:1,v:.25})},
+ pet(){chirp(0,{f:620,up:1.25,end:1.05,d:.35,vib:9,v:.16})},
+ hug(){chirp(0,{f:700,up:1.3,end:1.1,d:.45,vib:6,v:.22});chirp(.5,{f:850,up:1.4,end:1.2,d:.42,vib:7,v:.22});[523,659,784].forEach(f=>tone(f,.9,{v:.04}))},
+ chat(){chirp(0,{f:1100,d:.12});chirp(.15,{f:1350,up:1.5,d:.15})},
+ gift(){[0,1,2,3,4].forEach(i=>chirp(i*.12,{f:900+i*170,up:1.5,d:.13}));[523,659,784,1047,1319].forEach((f,i)=>tone(f,.3,{type:'triangle',v:.1,at:.1+i*.1}))}
+};
+
+const C=window.LOVE_CONFIG,$=id=>document.getElementById(id);
+const fresh=()=>({started:false,name:C.petName||'Pingu',fed:[],hugged:0,chats:[],gift:false});
+let s=fresh(),taps=0,timer;
+const points=()=>Math.min(100,s.fed.length*10+s.hugged*15+s.chats.length*10);
+
+function render(){
+ const p=points();
+ $('opening').hidden=s.started;
+ $('game').hidden=!s.started;
+ $('percent').textContent=p+'%';
+ $('progress').value=p;
+ $('level').textContent=p===100?'Forever Love':p>=75?'Happy Love':p>=50?'Growing Love':p>=25?'Little Love':'Baby Love';
+ $('count').textContent=`${s.fed.length+s.hugged+s.chats.length}/9 activities`;
+ $('petLabel').textContent=s.name;
+ $('lock').textContent=p===100?'':'🔒';
+ $('penguin').classList.toggle('royal',p===100);
+ $('hint').textContent=p===100?'Your surprise is unlocked! ♡':'Try every activity first to unlock the surprise!'
+}
+
+function react(message,icon){
+ $('speech').textContent=message;
+ $('penguin').classList.add('happy');
+ const e=$('effect');
+ e.textContent=icon;
+ e.classList.remove('pop');
+ void e.offsetWidth;
+ e.classList.add('pop');
+ clearTimeout(timer);
+ timer=setTimeout(()=>{$('penguin').classList.remove('happy');e.textContent=''},1600)
+}
+
+function el(tag,cls,text){
+ let n=document.createElement(tag);
+ if(cls)n.className=cls;
+ if(text!==undefined)n.textContent=text;
+ return n
+}
+
+function btn(text,fn,disabled=false,cls='choice'){
+ let b=el('button',cls,text);
+ b.disabled=disabled;
+ b.onclick=fn;
+ return b
+}
+
+const modal=$('modal'),body=$('modalBody');
+
+function show(title){
+ $('modalTitle').textContent=title;
+ body.replaceChildren();
+ if(!modal.open)modal.showModal()
+}
+
+function feed(){
+ show('🍵 Snack time');
+ body.append(el('p','','What should we feed '+s.name+'? Each new treat gives +10 love points.'));
+ const list=el('div','choices');
+ C.foods.forEach((f,i)=>list.append(btn(`${f.icon} ${f.name}${s.fed.includes(i)?' • tried':' +10 ♡'}`,()=>{
+  if(!s.fed.includes(i))s.fed.push(i);
+  SFX.feed();
+  render();
+  modal.close();
+  react(f.reply,f.icon)
+ })));
+ body.append(list)
+}
+
+function hug(){
+ show('🫂 A little hug');
+ body.append(el('p','','Give '+s.name+' two special hugs. Each hug gives +15 love points.'));
+ body.append(el('div','giftbox','🫂'));
+ body.append(btn(s.hugged<2?'Hug tight (+15)':'Hug again ♡',()=>{
+  s.hugged=Math.min(2,s.hugged+1);
+  SFX.hug();
+  render();
+  modal.close();
+  react('That hug is so warm, '+C.nickname+'!','💙')
+ },false,'primary'))
+}
+
+function chat(){
+ show('💬 '+C.chatTitle);
+ const log=el('div','chatlog');
+ log.setAttribute('aria-live','polite');
+ log.append(el('div','bubble',C.chatGreeting));
+ const list=el('div','choices');
+ C.chats.forEach((c,i)=>list.append(btn(c.q+(s.chats.includes(i)?'':' +10 ♡'),()=>{
+  if(!s.chats.includes(i))s.chats.push(i);
+  SFX.chat();
+  render();
+  log.append(el('div','bubble mine',c.q),el('div','bubble',c.a));
+  log.scrollTop=log.scrollHeight;
+  react(c.a,'💬')
+ })));
+ body.append(log,list)
+}
+
+function confetti(){
+ const layer=el('div','celebration');
+ for(let i=0;i<65;i++){
+  const a=el('i','confetti');
+  a.style.left=Math.random()*100+'%';
+  a.style.background=['#8bc4ec','#f5c987','#f5afc4','#b6b4e8'][i%4];
+  a.style.animationDelay=Math.random()*.7+'s';
+  a.style.setProperty('--drift',(Math.random()*200-100)+'px');
+  layer.append(a)
+ }
+ document.body.append(layer);
+ setTimeout(()=>layer.remove(),3500)
+}
+
+function gift(){
+ show('🎁 Special delivery');
+ body.append(el('div','giftbox',s.gift?'💌':'🎁'));
+
+ if(points()<100){
+  body.append(el('p','',`The gift is still locked. Your love meter is only at ${points()}%. Try 3 treats, 2 hugs, and 4 chats.`));
+  return
+ }
+
+ if(!s.gift){
+  body.append(btn('Open gift',()=>{
+   s.gift=true;
+   SFX.gift();
+   render();
+   gift();
+   confetti();
+   react('My Dearest, '+C.nickname+'!')
+  },false,'primary'));
+  return
+ }
+
+ const parts=C.letter.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+ const paper=el('div','letter');
+ if(parts.length>2){
+  paper.append(el('p','greet',parts[0]));
+  parts.slice(1,-1).forEach(t=>paper.append(el('p','lbody',t)));
+  paper.append(el('div','divider','♡'));
+  paper.append(el('p','sign',parts[parts.length-1]));
+  paper.append(el('div','end','♡'))
+ }else{parts.forEach(t=>paper.append(el('p','lbody',t)));paper.append(el('div','end','♡'))}
+ 
+ body.append(paper)
+}
+
+const EGG='<svg viewBox="0 0 120 140" width="110" height="128" aria-hidden="true"><path d="M60 8C30 8 12 62 12 92c0 28 21 42 48 42s48-14 48-42C108 62 90 8 60 8Z" fill="#fffaf2" stroke="#ecd9b8" stroke-width="3"/><circle cx="38" cy="96" r="7" fill="#cfe6f5"/><circle cx="84" cy="104" r="9" fill="#cfe6f5"/><circle cx="72" cy="62" r="5" fill="#f9d6e0"/><circle cx="44" cy="68" r="4" fill="#cfe6f5"/><ellipse cx="42" cy="44" rx="7" ry="13" fill="#fff" opacity=".8" transform="rotate(18 42 44)"/><g fill="none" stroke="#5f8199" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path class="c c1" d="M62 26L52 44L64 54L54 72"/><path class="c c2" d="M54 72L72 80L64 94L84 102M72 80L90 74"/><path class="c c3" d="M64 54L44 62L50 78L30 86M50 78L46 100"/></g></svg>';
+
+function setEgg(){
+ const e=$('egg');
+ e.className='egg';
+ e.innerHTML=EGG
+}
+
+function hatch(e){
+ setTimeout(()=>{
+  e.classList.remove('shake');
+  e.classList.add('burst');
+  SFX.hatch();
+  for(let i=0;i<9;i++){
+   const p=el('i','eggshard'),a=i/9*Math.PI*2;
+   p.style.setProperty('--dx',Math.cos(a)*(70+i%3*18)+'px');
+   p.style.setProperty('--dy',Math.sin(a)*(60+i%2*25)-20+'px');
+   p.style.setProperty('--r',(i*57-120)+'deg');
+   e.append(p);
+   setTimeout(()=>p.remove(),900)
+  }
+  setTimeout(()=>{
+   const c=el('span','chick','🐧'),v=e.querySelector('svg');
+   if(v)v.replaceWith(c);
+   e.classList.add('hatched');
+   $('naming').hidden=false
+  },280)
+ },450)
+}
+
+$('mute').onclick=()=>{
+ muted=!muted;
+ $('mute').textContent=muted?'🔇':'🔊';
+ $('mute').setAttribute('aria-label',muted?'Turn sound on':'Turn sound off')
+};
+
+setEgg();
+$('partner').textContent=C.partner;
+$('petName').value=C.petName;
+
+$('egg').onclick=()=>{
+ if(taps>=3)return;
+ taps++;
+ const e=$('egg');
+ e.classList.remove('shake');
+ void e.offsetWidth;
+ e.classList.add('shake','crack'+taps);
+ $('eggText').textContent=taps===1?'Crack! A tiny crack... (1/3)':taps===2?'Crack crack! Almost there (2/3)':'Hello! I’m your little penguin.';
+ SFX.crack(taps);
+ if(taps===3)hatch(e)
+};
+
+$('start').onclick=()=>{
+ s.name=$('petName').value.trim()||C.petName;
+ s.started=true;
+ SFX.start();
+ render();
+ react('Hello, '+C.nickname+'!','💙')
+};
+
+function resetGame(){
+ s=fresh();
+ taps=0;
+ setEgg();
+ $('eggText').textContent='Tap the egg 3 times to hatch your little friend!';
+ $('naming').hidden=true;
+ $('petName').value=C.petName;
+ $('speech').textContent='Hello, '+C.nickname+'!';
+ render()
+}
+
+$('reset').onclick=()=>{
+ show('↻ Start over?');
+ body.append(el('p','','Start over from the beginning? All your progress will be erased.'));
+ const row=el('div','choices');
+ row.append(
+  btn('Yes, restart from the egg',()=>{
+   modal.close();
+   resetGame()
+  },false,'primary'),
+  btn('Cancel',()=>modal.close())
+ );
+ body.append(row)
+};
+
+$('close').onclick=()=>modal.close();
+
+const handlers={feed,hug,chat,gift};
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=handlers[b.dataset.open]);
+
+// Pet/tap the penguin for a cute reaction (no points).
+const petLines=['Hehe, that tickles...','This feels so nice~','More, more!','Your hands are so warm ♡','I’m so happy!'];
+let petAt=0,petN=0,down=false;
+function petIt(){
+ const n=Date.now();
+ if(n-petAt<900||!s.started)return;
+ petAt=n;
+ SFX.pet();
+ react(petLines[petN++%petLines.length],'💗')
+}
+const pg=$('penguin');
+pg.addEventListener('pointerdown',e=>{down=true;petIt()});
+pg.addEventListener('pointermove',()=>{if(down)petIt()});
+['pointerup','pointercancel','pointerleave'].forEach(t=>pg.addEventListener(t,()=>down=false));
+pg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();petIt()}});
+pg.tabIndex=0;
+
+// The penguin occasionally asks for something until every activity is tried.
+const asks=()=>{
+ const o=[];
+ if(s.fed.length<C.foods.length)o.push([s.name+' is hungry... a snack, please? 🍵','🍵']);
+ if(s.hugged<2)o.push(['Can I have a hug, '+C.nickname+'?','🫂']);
+ if(s.chats.length<C.chats.length)o.push(['Talk to me, '+C.nickname+'!','💬']);
+ o.push(['Pet me, I want some cuddles~','💗']);
+ return o
+};
+let askN=0;
+setInterval(()=>{
+ if(!s.started||modal.open||points()>=100)return;
+ const o=asks(),[m,i]=o[askN++%o.length];
+ $('speech').textContent=m;
+ const e=$('effect');e.textContent=i;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');
+ setTimeout(()=>{if(!$('penguin').classList.contains('happy'))e.textContent=''},1600)
+},18000);
+
+render();
+</script>
+</body></html>
